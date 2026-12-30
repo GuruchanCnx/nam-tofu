@@ -1,0 +1,12 @@
+{
+  "name": "Nam Tofu Wanchai",
+  "short_name": "Nam Tofu",
+  "description": "Simple food, warm mornings. Order fresh tofu pudding in about 1 minute.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF5EA",
+  "theme_color": "#6F4527",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

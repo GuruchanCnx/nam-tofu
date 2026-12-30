@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-cream-50: #FDFBF6;
+  --color-cream-100: #FAF5EA;
+  --color-cream-200: #F3EAD8;
+  --color-cream-300: #EADCC3;
+  --color-cocoa-500: #A9764F;
+  --color-cocoa-600: #8A5A36;
+  --color-cocoa-700: #6F4527;
+  --color-cocoa-800: #52311B;
+  --color-cocoa-900: #3A2313;
+  --color-night-800: #2A211A;
+  --color-night-900: #1D1611;
+  --color-night-950: #14100C;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  @apply bg-cream-100 text-cocoa-900 font-sans antialiased;
+  font-size: 17px;
+}
+.dark body { @apply bg-night-950 text-cream-100; }
+
+::selection { background: #6F4527; color: #FDFBF6; }
+.dark ::selection { background: #EADCC3; color: #241407; }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, [contenteditable]:focus-visible {
+  outline: 3px solid #A9764F;
+  outline-offset: 2px;
+}
+
+img { background: #EADCC3; }
+.dark img { background: #2A211A; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(111,69,39,0.08) 25%, rgba(111,69,39,0.18) 37%, rgba(111,69,39,0.08) 63%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+.dark .skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.06) 25%, rgba(255,255,255,0.14) 37%, rgba(255,255,255,0.06) 63%);
+  background-size: 800px 100%;
+}
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(111,69,39,0.35); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+
+/* ---- performance: skip offscreen rendering for long cards/lists ---- */
+#menu article, .pos-card { content-visibility: auto; contain-intrinsic-size: 320px 420px; }
+
+/* ---- accessibility: respect reduced motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
